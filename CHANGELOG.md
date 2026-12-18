@@ -16,7 +16,9 @@
 - GitHub Pages 소스 설정 완료.
 - 사이트 주소: https://pjh-sap.github.io/ABAP/
 - 최초 HTML 업로드 커밋: [743205f](https://github.com/pjh-sap/ABAP/commit/743205fc948ac4f63f104c649325dc0a6bcf8e1c)
-- 확인 사항: 저장소에 HTML 파일이 정상 등록된 것을 확인함. 코드 답안의 SAP 시스템 실제 실행 검증은 별도 필요.
+- 배포 검증: GitHub Pages build/deploy 성공 및 공개 사이트 접속 확인.
+- 기능 검증: Exercise 13 제외, 15개 Exercise / 72개 Task, 삽입된 사진 0개, 상단 검색창 고정, `DOUBLE_CLICK` 검색 결과 정상 표시 확인.
+- 코드 답안의 SAP 시스템 실제 실행 검증은 별도 필요.
 
 ### 이후 업데이트 방식
 1. 요청받은 Exercise 또는 기능을 기존 통합 페이지에 반영한다.
