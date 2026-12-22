@@ -1,5 +1,13 @@
 # BC405 ABAP 학습 가이드 — 작업 이력
 
+## 2026-12-22 | Exercise 19 추가
+
+- [Exercise 19 · GROUP BY로 항공사·노선별 운항 실적 집계](https://pjh-sap.github.io/ABAP/#ex19)를 18번 다음에 추가했다. 현재 **Exercise 1~12, 14, 18~19**로 총 **15개 실습, 71개 Task**다. 13·15·16·17번은 계속 제외한다.
+- 321쪽 Business Example, 4개 Task와 5개 필드 표를 한글 및 영문 텍스트로 수록했다. 영문 표의 Carrier name을 그대로 옮기고 한글 해설에는 CARRID가 항공사 코드임을 명시했다.
+- 각 단계에 접이식 힌트와 풀이를 넣었다. Task 2는 SFLIGHT의 CARRID와 CONNID별 SUM과 COUNT, Task 3은 전체 화면 ALV, Task 4는 12조 기준 전체 예제와 검산 방법을 다룬다. SAP 실행 검증은 하지 않았다.
+- 목차, 로드맵, 고정 검색창의 빠른 검색, 용어와 진도 총계를 갱신했다. 기존 실습 본문과 진도 저장 키를 유지하고 71개 Task의 체크박스·힌트·풀이 연결, 내부 링크와 스크립트 문법을 확인했다.
+- [본문 변경 커밋 7b57268](https://github.com/pjh-sap/ABAP/commit/7b57268378689e5d65fe08b4e0dc3c32b30b3392) · [기존 북마크 주소](https://pjh-sap.github.io/ABAP/)
+
 ## 2026-12-22 | Exercise 18 추가 및 수업 범위 정리
 
 - 현재 수록 범위는 **Exercise 1~12, 14, 18**로 총 **14개 실습, 67개 Task**다. 13번은 기존대로 제외하고 15·16번을 삭제했다. 17번은 추가하지 않았다. 교재 번호는 유지한다.
