@@ -1,5 +1,21 @@
 # BC405 ABAP 학습 가이드 — 작업 이력
 
+## 2026-12-22 | Exercise 18 추가 및 수업 범위 정리
+
+- 현재 수록 범위는 **Exercise 1~12, 14, 18**로 총 **14개 실습, 67개 Task**다. 13번은 기존대로 제외하고 15·16번을 삭제했다. 17번은 추가하지 않았다. 교재 번호는 유지한다.
+- [Exercise 18 · INNER JOIN으로 항공편 데이터 조회](https://pjh-sap.github.io/ABAP/#ex18)를 14번 뒤에 추가했다. 교재 사진에서 영문과 9개 필드 표를 텍스트로 옮기고 한글 번역, 핵심 힌트, 코드 풀이를 4개 Task로 구성했다.
+- Task 2는 SPFLI와 SFLIGHT를 CARRID, CONNID로 연결한다. Task 3에서 SAPLANE을 PLANETYPE으로 연결하고, Task 4에 선택 조건과 SALV 출력을 포함한 전체 예시를 실었다. SAPLANE의 PLANETYPE은 중복 필드명을 피하기 위해 PLANE_MODEL로 구분했다.
+- 목차, 로드맵, 검색, 핵심 용어와 진도 집계에서 제외한 실습을 정리했다. 빠른 검색에 INNER JOIN을 추가했다.
+- 기존 실습 1~12, 14의 본문과 완료 표시용 키를 유지했다. HTML 구조, 내부 링크, Task 수, 스크립트 문법과 저장소 파일 일치를 확인했다. SAP 시스템에서의 코드 실행은 검증하지 않았다.
+- [본문 변경 커밋 4dffc40](https://github.com/pjh-sap/ABAP/commit/4dffc4035ccac738cdce738ff34c85ca5b61e767) · [사이트](https://pjh-sap.github.io/ABAP/)
+
+### 다음 작업 시 참고
+
+- 저장소 `pjh-sap/ABAP`의 `main`에서 최신 `index.html`과 이 파일을 먼저 확인한다. 사이트는 루트의 단일 HTML에 스타일과 동작을 포함한다.
+- 새 실습은 교재 번호로 `#ex번호`, `#ex번호-task번호`를 지정하고 기존 ID 및 진도 저장 키 `bc405-integrated-study-progress-v1`을 유지한다. 제외한 실습은 별도 요청이 있을 때만 복원한다.
+- 교재 사진은 삽입하지 않는다. 한국어 번역을 기본으로 보여 주고 영문 원문, 교재·강의 범위의 힌트와 코드 풀이를 각각 접을 수 있게 한다. 상단 고정 검색, 코드 복사, 체크박스와 기존 디자인을 유지한다.
+- 배포 후 사이트 주소와 누적 작업 이력을 함께 전달한다.
+
 ## 2026-12-18 | 첫 GitHub Pages 배포
 
 ### 학습 콘텐츠
