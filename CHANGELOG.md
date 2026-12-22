@@ -1,5 +1,13 @@
 # BC405 ABAP 학습 가이드 — 작업 이력
 
+## 2026-12-22 | Exercise 20 추가
+
+- [Exercise 20 · 항공사별 집계 결과를 HAVING으로 걸러 정렬하기](https://pjh-sap.github.io/ABAP/#ex20)를 19번 다음에 추가했다. 현재 **Exercise 1~12, 14, 18~20**으로 총 **16개 실습, 76개 Task**다. 13·15·16·17번은 계속 제외한다.
+- 교재 두 쪽에서 Business Example과 5개 Task, 힌트 2개를 한글과 영문 텍스트로 옮겼다. 결과 필드 7개, 선택 조건 3개, 정렬 기준 2개를 표로 정리했다.
+- Task 2에서 항공사별 노선 수와 운항 횟수를 구분했다. Task 3은 SO_CAR를 WHERE에, SO_AVGMX와 SO_AVGOC를 HAVING에 적용한다. Task 4는 두 평균값의 내림차순 정렬을 다룬다. [Task 5](https://pjh-sap.github.io/ABAP/#ex20-task5)에 전체 화면 ALV를 포함한 12조 기준 통합 예제를 넣었다. SAP에서 실행 검증은 하지 않았다.
+- 목차, 로드맵, 진도 총계, 빠른 검색과 핵심 용어를 갱신했다. 기존 실습 본문과 진도 저장 키를 유지했다. 76개 Task의 체크박스·힌트·풀이 연결, 내부 링크, HTML 구조와 스크립트 문법을 확인했다.
+- [본문 변경 커밋 a851452](https://github.com/pjh-sap/ABAP/commit/a8514525fddafe4e9f97ae73f44d56e4b626da2c) · [기존 북마크 주소](https://pjh-sap.github.io/ABAP/)
+
 ## 2026-12-22 | Exercise 19 추가
 
 - [Exercise 19 · GROUP BY로 항공사·노선별 운항 실적 집계](https://pjh-sap.github.io/ABAP/#ex19)를 18번 다음에 추가했다. 현재 **Exercise 1~12, 14, 18~19**로 총 **15개 실습, 71개 Task**다. 13·15·16·17번은 계속 제외한다.
