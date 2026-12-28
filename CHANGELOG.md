@@ -1,5 +1,13 @@
 # ABAP 실습 학습 가이드 — 작업 이력
 
+## 2026-12-28 | 검색창만 상단에 고정하고 제목과 색상 변경
+
+- [ABAP 실습 문제 학습](https://pjh-sap.github.io/ABAP/)으로 화면 제목과 브라우저 탭 제목을 통일했다. 상단은 밝은 민트색, 선택한 교재는 짙은 초록색으로 변경했다.
+- BC405와 BC410 모두 검색 입력창 한 줄만 고정한다. 빠른 검색, 학습 진행률, 원문 전체 펼치기, 체크 초기화, 인쇄 버튼은 본문과 함께 스크롤된다. 모바일에서는 검색 라벨을 화면에서 숨기고 스크린 리더용으로 유지한다.
+- 두 교재의 .toolbar에는 검색창과 검색 결과만 둔다. .study-controls는 그 아래의 별도 영역이다. 목차와 검색 결과로 이동할 때 .toolbar의 실제 높이만큼 여백을 둔다.
+- 두 교재의 실습 26개, Task 133개, 진도 저장 키와 기존 공유 주소를 유지했다.
+- [화면 변경 커밋 f07ecb5](https://github.com/pjh-sap/ABAP/commit/f07ecb575bd576f050b94971f1ecb60dc2faa221)
+
 ## 2026-12-28 | 교재 선택과 BC410 Exercise 1~9 추가
 
 - [기존 사이트](https://pjh-sap.github.io/ABAP/) 제목 아래에서 [BC405](https://pjh-sap.github.io/ABAP/?book=BC405)와 [BC410](https://pjh-sap.github.io/ABAP/?book=BC410)을 선택한다. 기본값은 BC410이며 같은 브라우저에서 마지막으로 선택한 교재를 기억한다.
