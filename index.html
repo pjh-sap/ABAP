@@ -2276,39 +2276,75 @@ MODULE trans_from_tc INPUT.
     INDEX my_table_control-current_line.
 ENDMODULE.</code></pre></div></div></details></div></article></section><section class="glossary" id="glossary"><p class="section-kicker">KEY CONCEPTS</p><h2>핵심 용어 정리</h2><p>실습을 이해하기 위한 보조 개념. 교재 문제 번역과 구분하여 정리했어.</p><div class="gloss-grid"><div class="term"><b>모듈 풀 · Module Pool</b><p>다이얼로그 화면과 연결되는 프로그램. 이 실습은 Z12SOLUTION으로 0100을 시작한다.</p></div><div class="term"><b>PBO · PROCESS BEFORE OUTPUT</b><p>화면을 보여 주기 전에 제목과 속성을 정하고 조회 결과를 화면 구조에 채운다.</p></div><div class="term"><b>PAI · PROCESS AFTER INPUT</b><p>사용자가 Enter나 버튼을 누르면 입력값을 검사하고 기능 코드를 처리한다.</p></div><div class="term"><b>TABLES / DATA</b><p>SDYN_CONN은 Dictionary 참조 화면과 값을 주고받는다. WA_SFLIGHT는 조회 결과를 별도로 보관한다.</p></div><div class="term"><b>OK_CODE / AT EXIT-COMMAND</b><p>기능 코드는 OK_CODE로 전달된다. 유형 E 명령은 필수 입력 검사 전에 처리할 수 있다.</p></div><div class="term"><b>CHAIN / ON CHAIN-REQUEST</b><p>관련 필드를 묶는다. 묶음 안의 필드에 새 입력이 발생하면 연결한 검사 모듈이 실행된다.</p></div><div class="term"><b>SUB / DYNNR</b><p>SUB는 화면을 담는 영역 이름, DYNNR은 그 자리에 표시할 서브스크린 번호다.</p></div><div class="term"><b>MY_TABSTRIP-ACTIVETAB</b><p>탭의 기능 코드를 기억한다. PBO에서 FC1·FC2·FC3을 0110·0120·0130에 대응시킨다.</p></div><div class="term"><b>TABLEVIEW / CURRENT_LINE</b><p>LINES는 전체 행 수, CURRENT_LINE은 현재 처리 중인 내부 테이블의 행 번호다.</p></div></div></section></main></div><p class="footer">BC410 · Exercise 1–9 · 제공 교재 및 학습자료 참고 / 예시 코드, SAP 실행 미검증 · 2026.12</p><a class="float-top" href="#top">↑ 맨 위로</a></template><script>
 (()=>{
-const url=new URL(location.href), query=url.searchParams.get('book');
-const chosen=['BC405','BC410'].includes(query)?query:null;
-let recent;
-try{recent=localStorage.getItem('abap-study-last-book')}catch{}
-const oldLink=/^#(?:ex[0-9]|search-item-|overview|glossary)/i.test(url.hash);
-const current=chosen||(url.hash==='#solution'?'BC410':oldLink?'BC405':recent==='BC405'?'BC405':'BC410');
+// Both books ship together. Keep this page's header and stylesheet when switching.
 const root=document.getElementById('study');
 const template=document.getElementById('course410');
-if(current==='BC410')root.replaceChildren(template.content);
+const original=document.createDocumentFragment();
+original.append(...root.childNodes);
+const books={BC405:original,BC410:template.content};
 template.remove();
-root.dataset.current=current;
-if(current==='BC410' && location.hash==='#solution'){
- const panel=root.querySelector('.integrated410');
- panel.open=true;
-}
-
-document.querySelector('.hero').dataset.mark=current.slice(2);
-document.querySelector('.hero .eyebrow').dataset.name=current;
-document.title=current+' · ABAP 실습 문제 학습';
-document.querySelector('[data-book="'+current+'"]').setAttribute('aria-current','page');
-if(!chosen && !oldLink){
-  url.searchParams.set('book',current);
-  try{history.replaceState(null,'',url)}catch{}
+const tabs=[...document.querySelectorAll('.books a[data-book]')];
+const key='abap-study-last-book';
+let active;
+function resolveBook(url,recent){
+ const choice=url.searchParams.get('book');
+ if(choice==='BC405'||choice==='BC410')return choice;
+ if(url.hash==='#solution')return 'BC410';
+ if(/^#(?:ex[0-9]|search-item-|overview|glossary)/i.test(url.hash))return 'BC405';
+ return recent==='BC405'?'BC405':'BC410';
 }
 function remember(){
-  if(chosen||!oldLink)try{localStorage.setItem('abap-study-last-book',current)}catch{}
+ if(new URL(location.href).searchParams.has('book'))
+  try{localStorage.setItem(key,root.dataset.current)}catch{}
 }
-remember();
+function show(book){
+ if(root.dataset.current===book)return;
+ active?.abort();
+ active=new AbortController();
+ root.replaceChildren(books[book].cloneNode(true));
+ root.dataset.current=book;
+ document.querySelector('.hero').dataset.mark=book.slice(2);
+ document.querySelector('.hero .eyebrow').dataset.name=book;
+ document.title=book+' · ABAP 실습 문제 학습';
+ for(const tab of tabs){
+  if(tab.dataset.book===book)tab.setAttribute('aria-current','page');
+  else tab.removeAttribute('aria-current');
+ }
+ initBook(active.signal);
+}
+function route(){
+ const url=new URL(location.href);
+ let recent;
+ try{recent=localStorage.getItem(key)}catch{}
+ const book=resolveBook(url,root.dataset.current||recent);
+ if(!url.searchParams.has('book')&&(!url.hash||url.hash==='#solution'||url.hash==='#top')){
+  url.searchParams.set('book',book);
+  try{history.replaceState(null,'',url)}catch{}
+ }
+ show(book);
+ remember();
+ if(book==='BC410'&&url.hash==='#solution')root.querySelector('.integrated410').open=true;
+}
+for(const tab of tabs)tab.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const book=tab.dataset.book;
+ if(location.href!==tab.href){
+  try{history.pushState(null,'',tab.href)}catch{location.assign(tab.href);return}
+ }
+ show(book);
+ remember();
+ window.scrollTo({top:0,behavior:'instant'});
+});
+window.addEventListener('popstate',route);
 window.addEventListener('pageshow',remember);
-})();
-</script><script>
-(()=>{const boxes=[...document.querySelectorAll('input[data-task]')],course=document.getElementById('study').dataset.current,key=course.toLowerCase()+'-integrated-study-progress-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}boxes.forEach(b=>{b.checked=!!saved[b.dataset.task];b.addEventListener('change',update)});function update(){let count=0;const data={};boxes.forEach(b=>{data[b.dataset.task]=b.checked;if(b.checked)count++;b.closest('.task-card').classList.toggle('done',b.checked)});const pct=Math.round(count/boxes.length*100);document.querySelector('#progressFill').style.width=pct+'%';document.querySelector('#progressCount').textContent=count+' / '+boxes.length+' TASK · '+pct+'%';document.querySelector('.track').setAttribute('aria-valuenow',pct);[...document.querySelectorAll('.lesson')].forEach(s=>{let a=[...s.querySelectorAll('input[data-task]')];document.querySelector('#side-'+s.id).textContent=a.filter(b=>b.checked).length+' / '+a.length+' 완료'});try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}}update();document.querySelector('#resetProgress').onclick=()=>{if(confirm(course+' 교재의 완료 체크만 초기화할까요?')){boxes.forEach(b=>b.checked=false);update()}};const toggle=document.querySelector('#toggleOriginal');function sync(){let all=[...document.querySelectorAll('.original-text')];toggle.textContent=all.every(d=>d.open)?'원문 전체 접기':'원문 전체 펼치기'}toggle.onclick=()=>{let all=[...document.querySelectorAll('.original-text')],open=!all.every(d=>d.open);all.forEach(d=>d.open=open);sync()};document.querySelectorAll('.original-text').forEach(d=>d.addEventListener('toggle',sync));document.querySelector('#print').onclick=()=>window.print();document.querySelectorAll('.screen-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.screen-tabs button').forEach(t=>t.setAttribute('aria-selected',t===b));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab)});const links=[...document.querySelectorAll('.sidebar a')];const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);function mark(){let active=targets[0];for(const target of targets)if(target.getBoundingClientRect().top<=document.querySelector('.toolbar').offsetHeight+24)active=target;links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+active.id))}document.addEventListener('scroll',mark,{passive:true});mark()})();
-</script><script>
+route();
+
+function initBook(signal){
+
+(()=>{const boxes=[...document.querySelectorAll('input[data-task]')],course=document.getElementById('study').dataset.current,key=course.toLowerCase()+'-integrated-study-progress-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}boxes.forEach(b=>{b.checked=!!saved[b.dataset.task];b.addEventListener('change',update)});function update(){let count=0;const data={};boxes.forEach(b=>{data[b.dataset.task]=b.checked;if(b.checked)count++;b.closest('.task-card').classList.toggle('done',b.checked)});const pct=Math.round(count/boxes.length*100);document.querySelector('#progressFill').style.width=pct+'%';document.querySelector('#progressCount').textContent=count+' / '+boxes.length+' TASK · '+pct+'%';document.querySelector('.track').setAttribute('aria-valuenow',pct);[...document.querySelectorAll('.lesson')].forEach(s=>{let a=[...s.querySelectorAll('input[data-task]')];document.querySelector('#side-'+s.id).textContent=a.filter(b=>b.checked).length+' / '+a.length+' 완료'});try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}}update();document.querySelector('#resetProgress').onclick=()=>{if(confirm(course+' 교재의 완료 체크만 초기화할까요?')){boxes.forEach(b=>b.checked=false);update()}};const toggle=document.querySelector('#toggleOriginal');function sync(){let all=[...document.querySelectorAll('.original-text')];toggle.textContent=all.every(d=>d.open)?'원문 전체 접기':'원문 전체 펼치기'}toggle.onclick=()=>{let all=[...document.querySelectorAll('.original-text')],open=!all.every(d=>d.open);all.forEach(d=>d.open=open);sync()};document.querySelectorAll('.original-text').forEach(d=>d.addEventListener('toggle',sync));document.querySelector('#print').onclick=()=>window.print();document.querySelectorAll('.screen-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.screen-tabs button').forEach(t=>t.setAttribute('aria-selected',t===b));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab)});const links=[...document.querySelectorAll('.sidebar a')];const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);function mark(){let active=targets[0];for(const target of targets)if(target.getBoundingClientRect().top<=document.querySelector('.toolbar').offsetHeight+24)active=target;links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+active.id))}document.addEventListener('scroll',mark,{passive:true,signal});mark()})();
+
+
 (()=>{
 const input=document.querySelector('#studySearch'), clear=document.querySelector('#clearSearch'), results=document.querySelector('#searchResults'), list=document.querySelector('#searchList'), status=document.querySelector('#searchStatus');
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
@@ -2322,18 +2358,27 @@ function snippet(text,words){const low=normalize(text);let idx=-1;for(const w of
 let selected=null,timer;
 function jump(e){results.hidden=true;input.blur();if(e.original&&e.words.some(w=>normalize(e.original).includes(w))&&!e.words.every(w=>normalize(e.main+' '+e.label+' '+e.title).includes(w)))e.node.querySelectorAll('.original-text').forEach(d=>d.open=true);if(e.hint&&e.words.some(w=>normalize(e.hint).includes(w))&&!e.words.every(w=>normalize(e.main+' '+e.label+' '+e.title).includes(w)))e.node.querySelectorAll('.core-hint').forEach(d=>d.open=true);if(e.answer&&e.words.some(w=>normalize(e.answer).includes(w))&&!e.words.every(w=>normalize(e.main+' '+e.label+' '+e.title).includes(w)))e.node.querySelectorAll('.code-answer').forEach(d=>{if(e.words.some(w=>normalize(d.textContent).includes(w)))d.open=true});if(e.node.matches('.business')&&e.node.querySelector('pre'))e.node.querySelectorAll('details').forEach(d=>d.open=true);if(selected)selected.classList.remove('search-target');selected=e.node;selected.classList.add('search-target');history.replaceState(null,'','#'+e.node.id);const target=e.node.querySelector('.integrated410[open]')&&e.words.some(w=>w.includes('통합'))?e.node.querySelector('.integrated410'):e.node;const top=target.getBoundingClientRect().top+window.scrollY-document.querySelector('.toolbar').offsetHeight-18;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});window.clearTimeout(timer);timer=window.setTimeout(()=>{e.node.classList.remove('search-target')},3800)}
 function run(){const q=normalize(input.value).replace(/^bc(410|405)(?=\s|$)/,(m)=>m===document.getElementById('study').dataset.current.toLowerCase()?'':m).trim();clear.hidden=!input.value;results.hidden=!q;list.replaceChildren();if(!q){status.textContent='';return}const exMatch=q.match(/(?:^|\s)(?:exercise|ex)\s*0*(\d+)(?=\s|$)/), taskMatch=q.match(/(?:^|\s)task\s*0*(\d+)(?=\s|$)/);let searchText=q;if(exMatch)searchText=searchText.replace(exMatch[0],' ');if(taskMatch)searchText=searchText.replace(taskMatch[0],' ');const terms=searchText.trim().split(' ').filter(Boolean),words=terms.length?terms:q.split(' ');const hits=entries.filter(e=>(!exMatch||e.node.closest('.lesson')?.id==='ex'+Number(exMatch[1]))&&(!taskMatch||e.node.id.endsWith('-task'+Number(taskMatch[1])))&&terms.every(w=>e.hay.includes(w))).map(e=>({...e,words,score:words.reduce((s,w)=>s+(normalize(e.title+' '+e.label).includes(w)?8:0)+(normalize(e.main).includes(w)?3:0)+(normalize(e.original).includes(w)?1:0)+(normalize(e.hint).includes(w)?2:0)+(normalize(e.answer).includes(w)?2:0),0)})).sort((a,b)=>b.score-a.score);status.textContent=hits.length?`검색 결과 ${hits.length}건 · 결과를 누르면 해당 위치로 이동해.`:'검색 결과가 없어. 다른 키워드나 짧은 검색어로 다시 검색해 봐.';for(const e of hits){const a=document.createElement('a');a.className='search-hit';a.href='#'+e.node.id;const label=document.createElement('span');label.className='hit-label';label.textContent=e.label;const title=document.createElement('strong');highlight(title,e.title,words);const desc=document.createElement('p');const mainHas=words.some(w=>normalize(e.main).includes(w));const origHas=words.some(w=>normalize(e.original).includes(w));const hintHas=words.some(w=>normalize(e.hint).includes(w));const answerHas=words.some(w=>normalize(e.answer).includes(w));const text=mainHas?e.main:hintHas?e.hint:answerHas?e.answer:origHas?e.original:e.context||e.main;highlight(desc,snippet(text,words),words);a.append(label,title,desc);a.addEventListener('click',ev=>{ev.preventDefault();jump(e)});list.append(a)}}
-input.addEventListener('input',run);input.addEventListener('focus',()=>{if(input.value.trim())run()});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.study-search'))results.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')results.hidden=true});input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';run()}if(e.key==='Enter'){e.preventDefault();list.querySelector('a')?.click()}});clear.addEventListener('click',()=>{input.value='';run();input.focus()});document.querySelectorAll('[data-search]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.search;run();input.focus()}));document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();input.focus()}});
+input.addEventListener('input',run);input.addEventListener('focus',()=>{if(input.value.trim())run()});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.study-search'))results.hidden=true},{signal});document.addEventListener('keydown',e=>{if(e.key==='Escape')results.hidden=true},{signal});input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';run()}if(e.key==='Enter'){e.preventDefault();list.querySelector('a')?.click()}});clear.addEventListener('click',()=>{input.value='';run();input.focus()});document.querySelectorAll('[data-search]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.search;run();input.focus()}));document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();input.focus()}},{signal});
 })();
-</script><script>
-(()=>{const bar=document.querySelector('.toolbar');const update=()=>document.documentElement.style.setProperty('--sticky-height',bar.offsetHeight+'px');update();if(window.ResizeObserver)new ResizeObserver(update).observe(bar);window.addEventListener('resize',update)})();
-</script><script>
+
+const bar=document.querySelector('.toolbar');
+const measure=()=>document.documentElement.style.setProperty('--sticky-height',bar.offsetHeight+'px');
+measure();
+if(window.ResizeObserver){
+ const observer=new ResizeObserver(measure);
+ observer.observe(bar);
+ signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
+}
+window.addEventListener('resize',measure,{signal});
+
 (()=>{document.querySelectorAll('.copy-answer').forEach(btn=>btn.addEventListener('click',async()=>{
   const code=btn.parentElement.querySelector('pre').textContent;let ok=false;
   try{if(navigator.clipboard){await navigator.clipboard.writeText(code);ok=true}}catch(e){}
   if(!ok){const t=document.createElement('textarea');t.value=code;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove()}
   btn.textContent=ok?'복사 완료':'직접 선택';setTimeout(()=>btn.textContent='복사',1600);
 }))})();
-</script><script>
+
+
 document.querySelector('.jump410')?.addEventListener('click',ev=>{
  ev.preventDefault();
  const panel=document.querySelector('.integrated410');
@@ -2341,4 +2386,7 @@ document.querySelector('.jump410')?.addEventListener('click',ev=>{
  history.pushState(null,'','#solution');
  panel.scrollIntoView({block:'start'});
 });
+
+}
+})();
 </script></body></html>
