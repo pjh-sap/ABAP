@@ -1,5 +1,14 @@
 # BC405 ABAP 학습 가이드 — 작업 이력
 
+## 2026-12-28 | Unit 8 · Exercise 21 추가
+
+- [Exercise 21 · ABAP 리포트에서 다른 프로그램 호출하기](https://pjh-sap.github.io/ABAP/#ex21)를 20번 뒤에 추가했다. 현재 **Exercise 1~12, 14, 18~21**로 총 **17개 실습, 80개 Task**다. 13·15·16·17번은 계속 제외한다.
+- 교재 359쪽과 이어지는 페이지에서 문제 상황, 네 단계와 힌트를 영문 텍스트로 옮기고 한글로 번역했다. 두 페이지에 걸친 Task 4는 하나로 연결했다. 세 동작의 대상 행과 데이터 전달 방식을 비교하는 표를 추가했다.
+- 12월 23일 강의의 Exercise 21 실습을 참고했다. Task 2는 DOUBLE_CLICK과 SUBMIT, Task 3은 MAINTAIN과 SAP 메모리의 CAR·CON, Task 4는 MULTI_ROWS와 ABAP 메모리의 BC405·MEM_IT_SPFLI를 다룬다.
+- [Task 4 코드 풀이](https://pjh-sap.github.io/ABAP/#ex21-task4)에 BC405_CALL_T1 복사본에 적용할 변경 코드를 모았다. 기본 호출 대상은 12조 예시 ZBC405_12_ALV다. 실제 14번 리포트의 이름과 선택 조건을 확인하고, 템플릿에 있는 등록 구문을 중복 추가하지 않는다. SAP 실행 검증은 하지 않았다.
+- 목차, 로드맵, 빠른 검색(SUBMIT), 핵심 용어와 진도 총계를 갱신했다. 기존 실습 본문과 저장 키를 유지했다. HTML 구조와 내부 링크, 80개 Task의 체크박스·힌트·풀이 연결, 스크립트 문법과 예제의 이벤트 등록 및 메모리 이름을 확인했다.
+- [본문 변경 커밋 db8c690](https://github.com/pjh-sap/ABAP/commit/db8c690f848c075c5cf6acd36fa5179457bffe25) · [기존 북마크 주소](https://pjh-sap.github.io/ABAP/)
+
 ## 2026-12-22 | Exercise 20 추가
 
 - [Exercise 20 · 항공사별 집계 결과를 HAVING으로 걸러 정렬하기](https://pjh-sap.github.io/ABAP/#ex20)를 19번 다음에 추가했다. 현재 **Exercise 1~12, 14, 18~20**으로 총 **16개 실습, 76개 Task**다. 13·15·16·17번은 계속 제외한다.
