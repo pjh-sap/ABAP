@@ -1,5 +1,12 @@
 # ABAP 실습 학습 가이드 — 작업 이력
 
+## 2026-12-30 | 문제 번역 오른쪽으로 원문·힌트·풀이 이동
+
+- [BC405](https://pjh-sap.github.io/ABAP/?book=BC405) 80단계와 [BC410](https://pjh-sap.github.io/ABAP/?book=BC410) 53단계에서 한글 문제를 전체 너비로 표시한다. 기존 하단 세 줄을 없애고 문제 번역 제목 오른쪽에 영문 원문(파랑), 힌트(연두), 풀이(회색) 버튼을 배치했다.
+- 버튼을 누르면 해당 내용이 한글 문제 아래에 펼쳐진다. 여러 항목을 동시에 펼칠 수 있고 같은 버튼을 다시 누르거나 펼친 내용의 제목을 눌러 닫을 수 있다. 좁은 화면은 아이콘부터 줄이고 긴 제목은 줄을 바꾼다.
+- index.html의 initBook에서 검색 색인을 만든 뒤 taskTools로 .task-inner에 버튼을 붙인다. 기존 details의 open 상태와 aria-expanded를 동기화한다. 검색 자동 펼침, 원문 전체 펼치기, 목차와 교재별 진도 키를 유지한다. Business Example과 최종 통합 코드는 별도다.
+- [화면 변경 커밋 cfe79c6](https://github.com/pjh-sap/ABAP/commit/cfe79c665278ab38a9889799f9ee97bbd962dc6f)
+
 ## 2026-12-30 | 실습별 영문 원문·핵심 힌트·풀이 버튼 높이 축소
 
 - [BC405](https://pjh-sap.github.io/ABAP/?book=BC405) 80단계와 [BC410](https://pjh-sap.github.io/ABAP/?book=BC410) 53단계의 원문, 힌트, 풀이 버튼을 조정했다. 설정 풀이, 코드 풀이, 작업 방법은 같은 규칙을 사용한다.
