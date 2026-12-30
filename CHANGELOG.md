@@ -1,5 +1,12 @@
 # ABAP 실습 학습 가이드 — 작업 이력
 
+## 2026-12-30 | 실습별 영문 원문·핵심 힌트·풀이 버튼 높이 축소
+
+- [BC405](https://pjh-sap.github.io/ABAP/?book=BC405) 80단계와 [BC410](https://pjh-sap.github.io/ABAP/?book=BC410) 53단계의 원문, 힌트, 풀이 버튼을 조정했다. 설정 풀이, 코드 풀이, 작업 방법은 같은 규칙을 사용한다.
+- 세 버튼의 위아래 여백을 10px에서 5px로, 칸 사이 간격을 9px에서 5px로 줄였다. summary의 최소 높이는 PC에서 32px, 너비 680px 이하 또는 터치 중심 기기에서 38px이다.
+- index.html의 .task-inner 안에 있는 단계별 버튼만 변경했다. 버튼 글자 크기, 펼친 본문과 코드, Business Example과 최종 통합 코드 영역은 유지했다.
+- [화면 변경 커밋 53c8a1a](https://github.com/pjh-sap/ABAP/commit/53c8a1abaa431540f5fc687a63d48ef94c36f39b)
+
 ## 2026-12-30 | BC405·BC410 실습 목차 접기와 펼치기
 
 - [BC405](https://pjh-sap.github.io/ABAP/?book=BC405)와 [BC410](https://pjh-sap.github.io/ABAP/?book=BC410) 모두 고정 검색창 왼쪽에 목차 버튼을 추가했다. 진행률과 인쇄 버튼은 기존처럼 스크롤에 따라 사라진다.
