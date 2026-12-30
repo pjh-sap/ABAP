@@ -87,22 +87,40 @@ html{scroll-padding-top:calc(var(--sticky-height) + 18px)}
 @media(max-width:680px){.answer-content{padding:10px}.answer-code pre{font-size:12px}}
 @media print{.code-answer{display:none!important}}
 
-/* Denser headers for the three per-task disclosures. Keep the reading area unchanged. */
-.task-inner > :is(.original-text,.core-hint,.code-answer[data-answer]){
-  margin-top:5px;
-  border-radius:6px;
-}
-.task-inner > details.original-text{margin-top:9px}
-.task-inner > :is(.original-text,.core-hint,.code-answer[data-answer]) > summary{
-  padding:5px 12px;
-  line-height:1.5;
-  min-height:32px;
-}
-.task-inner > details:not(.integrated410) > summary::after{line-height:1}
-.task-inner > details:not(.integrated410) > summary:focus-visible{outline-offset:-3px}
+
+/* Keep the Korean instructions full width. Only open panels take up space below. */
+.task-inner.with-actions{padding-top:11px;padding-bottom:14px}
+.translation-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 8px;margin-bottom:6px}
+.task-inner .translation-row h4{margin:0;word-break:keep-all;line-height:1.5}
+.task-actions{margin-left:auto;display:flex;align-items:center;gap:6px;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+.task-action{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:5px 11px;border:1px solid var(--edge);border-radius:7px;background:var(--tint);color:var(--fg);font:inherit;font-size:12px;font-weight:750;line-height:1.35;white-space:nowrap}
+.task-action svg{flex:none;width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.task-action.en{--fg:#174fa9;--edge:#accafa;--tint:#e8f1ff;--active:#235cbe}
+.task-action.tip{--fg:#36672e;--edge:#d0e6c6;--tint:#f0f8eb;--active:#41743b}
+.task-action.solve{--fg:#455569;--edge:#d7dfe7;--tint:#f3f5f8;--active:#47596e}
+.task-action:hover{border-color:var(--active)}
+.task-action[aria-expanded=true]{background:var(--active);border-color:var(--active);color:white}
+.task-action:focus-visible{outline:2px solid var(--active);outline-offset:2px}
+.with-actions > details.task-panel:not([open]){display:none}
+.with-actions > details.task-panel[open]{margin-top:9px}
+.with-actions > details.task-panel[open] > summary{min-height:30px;line-height:1.45;padding:5px 13px}
+.with-actions > details.task-panel[open] > summary:after{line-height:1}
+.with-actions > details.task-panel[open] > summary:focus-visible{outline-offset:-3px}
+.with-actions > .steps:last-of-type{margin-bottom:0}
 @media (max-width:680px), (pointer:coarse){
-  .task-inner > :is(.original-text,.core-hint,.code-answer[data-answer]) > summary{min-height:38px}
+ .task-action{min-height:38px;padding-inline:9px}
+ .with-actions > details.task-panel[open] > summary{min-height:38px}
 }
+@media(max-width:420px){
+ .task-actions{gap:4px}
+ .task-action{padding-inline:8px;gap:4px}
+ .task-action:not(.en) svg{display:none}
+}
+@media(max-width:345px){
+ .task-action.en svg{display:none}
+ .task-action{padding-inline:6px}
+}
+@media print{.task-actions{display:none!important}}
 </style><style>
 @media(max-width:900px){.hero:after{display:none}}
 #study:not([data-current]){visibility:hidden}
@@ -2392,7 +2410,7 @@ function initBook(signal){
 (()=>{
 const input=document.querySelector('#studySearch'), clear=document.querySelector('#clearSearch'), results=document.querySelector('#searchResults'), list=document.querySelector('#searchList'), status=document.querySelector('#searchStatus');
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
-const rawText=n=>{const c=n.cloneNode(true);c.querySelectorAll('summary,.source-kicker,.task-check').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const rawText=n=>{const c=n.cloneNode(true);c.querySelectorAll('summary,.source-kicker,.task-check,.task-actions').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 const entries=[];
 function add(node,label,title,context=''){if(!node.id)node.id='search-item-'+(entries.length+1);const original=[...node.querySelectorAll('.original-content')].map(rawText).join(' ');const hint=[...node.querySelectorAll('.core-hint-content')].map(rawText).join(' ');const answer=[...node.querySelectorAll('.answer-content')].map(rawText).join(' ');const copy=node.cloneNode(true);copy.querySelectorAll('.original-text,.core-hint,.code-answer,.task-check').forEach(x=>x.remove());const main=rawText(copy);entries.push({node,label,title,context,main,original,hint,answer,hay:normalize([label,title,context,main,original,hint,answer].join(' '))})}
 for(const lesson of document.querySelectorAll('.lesson')){const n=lesson.id.replace('ex',''), title=lesson.querySelector('h2').textContent, context=title+' '+lesson.querySelector('.lesson-heading .eyebrow').textContent;const intro=lesson.querySelector('.lesson-intro'), business=lesson.querySelector('.business');if(intro)add(intro,`Exercise ${n} · 실습 목표`,title,context);if(business)add(business,`Exercise ${n} · Business Example`,title,context);for(const extra of [...lesson.querySelectorAll('.business')].slice(1)){add(extra,`Exercise ${n} · 학습 보조`,extra.querySelector('h3')?.textContent||title,context)}for(const task of lesson.querySelectorAll('.task-card'))add(task,`Exercise ${n} · ${task.querySelector('.task-num').textContent}`,task.querySelector('h3').textContent,context)}
@@ -2404,6 +2422,56 @@ function jump(e){results.hidden=true;input.blur();if(e.original&&e.words.some(w=
 function run(){const q=normalize(input.value).replace(/^bc(410|405)(?=\s|$)/,(m)=>m===document.getElementById('study').dataset.current.toLowerCase()?'':m).trim();clear.hidden=!input.value;results.hidden=!q;list.replaceChildren();if(!q){status.textContent='';return}const exMatch=q.match(/(?:^|\s)(?:exercise|ex)\s*0*(\d+)(?=\s|$)/), taskMatch=q.match(/(?:^|\s)task\s*0*(\d+)(?=\s|$)/);let searchText=q;if(exMatch)searchText=searchText.replace(exMatch[0],' ');if(taskMatch)searchText=searchText.replace(taskMatch[0],' ');const terms=searchText.trim().split(' ').filter(Boolean),words=terms.length?terms:q.split(' ');const hits=entries.filter(e=>(!exMatch||e.node.closest('.lesson')?.id==='ex'+Number(exMatch[1]))&&(!taskMatch||e.node.id.endsWith('-task'+Number(taskMatch[1])))&&terms.every(w=>e.hay.includes(w))).map(e=>({...e,words,score:words.reduce((s,w)=>s+(normalize(e.title+' '+e.label).includes(w)?8:0)+(normalize(e.main).includes(w)?3:0)+(normalize(e.original).includes(w)?1:0)+(normalize(e.hint).includes(w)?2:0)+(normalize(e.answer).includes(w)?2:0),0)})).sort((a,b)=>b.score-a.score);status.textContent=hits.length?`검색 결과 ${hits.length}건 · 결과를 누르면 해당 위치로 이동해.`:'검색 결과가 없어. 다른 키워드나 짧은 검색어로 다시 검색해 봐.';for(const e of hits){const a=document.createElement('a');a.className='search-hit';a.href='#'+e.node.id;const label=document.createElement('span');label.className='hit-label';label.textContent=e.label;const title=document.createElement('strong');highlight(title,e.title,words);const desc=document.createElement('p');const mainHas=words.some(w=>normalize(e.main).includes(w));const origHas=words.some(w=>normalize(e.original).includes(w));const hintHas=words.some(w=>normalize(e.hint).includes(w));const answerHas=words.some(w=>normalize(e.answer).includes(w));const text=mainHas?e.main:hintHas?e.hint:answerHas?e.answer:origHas?e.original:e.context||e.main;highlight(desc,snippet(text,words),words);a.append(label,title,desc);a.addEventListener('click',ev=>{ev.preventDefault();jump(e)});list.append(a)}}
 input.addEventListener('input',run);input.addEventListener('focus',()=>{if(input.value.trim())run()});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.study-search'))results.hidden=true},{signal});document.addEventListener('keydown',e=>{if(e.key==='Escape')results.hidden=true},{signal});input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';run()}if(e.key==='Enter'){e.preventDefault();list.querySelector('a')?.click()}});clear.addEventListener('click',()=>{input.value='';run();input.focus()});document.querySelectorAll('[data-search]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.search;run();input.focus()}));document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();input.focus()}},{signal});
 })();
+
+
+// The native details elements stay in sync with search and the global original toggle.
+const taskTools=[
+ ['.original-text','en','영문 원문','M12 6C9.5 4 6 3.5 2 4.5v15C6 18.5 9.5 19 12 21c2.5-2 6-2.5 10-1.5v-15C18 3.5 14.5 4 12 6v15'],
+ ['.core-hint','tip','힌트','M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9H9Zm0 3h6m-4 2h2'],
+ ['.code-answer[data-answer]','solve','풀이','m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16']
+];
+for(const task of root.querySelectorAll('.task-card')){
+ const inner=task.querySelector('.task-inner');
+ const title=inner?.querySelector(':scope > h4');
+ const panels=taskTools.map(([selector])=>inner?.querySelector(':scope > '+selector));
+ if(!title||!panels.every(panel=>panel?.querySelector('.closed-label')))continue;
+ const row=document.createElement('div');
+ const actions=document.createElement('div');
+ row.className='translation-row';
+ actions.className='task-actions';
+ actions.setAttribute('role','group');
+ actions.setAttribute('aria-label',task.querySelector('h3').textContent+' 학습 자료');
+ for(const [i,panel] of panels.entries()){
+  const [,kind,label,path]=taskTools[i];
+  panel.classList.add('task-panel');
+  panel.id=panel.id||task.id+'-'+kind;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='task-action '+kind;
+  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+  button.append(label);
+  button.setAttribute('aria-controls',panel.id);
+  const fullLabel=panel.querySelector('.closed-label').textContent.replace(/ 보기$/,'');
+  const sync=()=>{
+   button.setAttribute('aria-expanded',String(panel.open));
+   button.title=fullLabel+(panel.open?' 접기':' 보기');
+   button.setAttribute('aria-label',fullLabel.includes(label)?button.title:label+' · '+button.title);
+  };
+  button.addEventListener('click',()=>{
+   panel.open=!panel.open;
+   sync();
+  });
+  panel.addEventListener('toggle',()=>{
+   sync();
+   if(!panel.open&&panel.contains(document.activeElement))button.focus({preventScroll:true});
+  });
+  sync();
+  actions.append(button);
+ }
+ title.before(row);
+ row.append(title,actions);
+ inner.classList.add('with-actions');
+}
 
 const bar=document.querySelector('.toolbar');
 const measure=()=>document.documentElement.style.setProperty('--sticky-height',bar.offsetHeight+'px');
