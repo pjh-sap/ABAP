@@ -86,6 +86,23 @@ html{scroll-padding-top:calc(var(--sticky-height) + 18px)}
 .copy-answer:hover{background:#ffffff30}
 @media(max-width:680px){.answer-content{padding:10px}.answer-code pre{font-size:12px}}
 @media print{.code-answer{display:none!important}}
+
+/* Denser headers for the three per-task disclosures. Keep the reading area unchanged. */
+.task-inner > :is(.original-text,.core-hint,.code-answer[data-answer]){
+  margin-top:5px;
+  border-radius:6px;
+}
+.task-inner > details.original-text{margin-top:9px}
+.task-inner > :is(.original-text,.core-hint,.code-answer[data-answer]) > summary{
+  padding:5px 12px;
+  line-height:1.5;
+  min-height:32px;
+}
+.task-inner > details:not(.integrated410) > summary::after{line-height:1}
+.task-inner > details:not(.integrated410) > summary:focus-visible{outline-offset:-3px}
+@media (max-width:680px), (pointer:coarse){
+  .task-inner > :is(.original-text,.core-hint,.code-answer[data-answer]) > summary{min-height:38px}
+}
 </style><style>
 @media(max-width:900px){.hero:after{display:none}}
 #study:not([data-current]){visibility:hidden}
